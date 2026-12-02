@@ -4,15 +4,17 @@ import com.kuit.mission.domain.PurchaseOrder;
 import com.kuit.mission.dto.OrderResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
 import java.util.List;
 
 public interface OrderRepository extends JpaRepository<PurchaseOrder, Long> {
     // TODO: 주문과 회원을 함께 조회하도록 Fetch Join 쿼리를 작성하세요.
     // 구현할 때 default와 본문을 제거하고 @Query를 사용하세요.
-    default List<PurchaseOrder> findAllWithMember() {
-        throw new UnsupportedOperationException("미션 2: Fetch Join 조회를 구현하세요.");
-    }
+    @Query("SELECT o FROM PurchaseOrder o join fetch o.member order by o.id")
+    List<PurchaseOrder> findAllWithMember();
 
     // TODO: 회원을 함께 조회하는 페이지 쿼리와 전체 건수 쿼리를 작성하세요.
     default Page<PurchaseOrder> findPageWithMember(Pageable pageable) {

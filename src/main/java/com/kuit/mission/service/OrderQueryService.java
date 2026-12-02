@@ -3,6 +3,7 @@ package com.kuit.mission.service;
 import com.kuit.mission.dto.OrderResponse;
 import com.kuit.mission.repository.OrderRepository;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -15,14 +16,17 @@ public class OrderQueryService {
 
     public List<OrderResponse> findBasic() {
         // LAZY 회원 이름을 읽는 동안 추가 쿼리가 발생합니다. 같은 회원은 영속성 컨텍스트에서 재사용됩니다.
-        return orders.findAll().stream()
+        return orders.findAll(Sort.by("id")).stream()
                 .map(order -> new OrderResponse(order.getId(), order.getMember().getName(),
                         order.getItemName(), order.getPrice()))
                 .toList();
     }
     // TODO: findAllWithMember()의 결과를 OrderResponse 목록으로 변환하세요.
     public List<OrderResponse> findWithFetchJoin() {
-        throw new UnsupportedOperationException("미션 2: Fetch Join 서비스를 구현하세요.");
+        return orders.findAllWithMember().stream()
+                .map(order -> new OrderResponse(order.getId(), order.getMember().getName(),
+                        order.getItemName(), order.getPrice()))
+                .toList();
     }
 
     // TODO: ID 오름차순, 페이지 크기 20으로 엔티티를 조회하고 DTO로 변환하세요.
