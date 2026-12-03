@@ -1,8 +1,12 @@
 package com.kuit.mission.service;
 
+import com.kuit.mission.domain.PurchaseOrder;
 import com.kuit.mission.dto.OrderResponse;
 import com.kuit.mission.repository.OrderRepository;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -15,23 +19,36 @@ public class OrderQueryService {
 
     public List<OrderResponse> findBasic() {
         // LAZY 회원 이름을 읽는 동안 추가 쿼리가 발생합니다. 같은 회원은 영속성 컨텍스트에서 재사용됩니다.
-        return orders.findAll().stream()
-                .map(order -> new OrderResponse(order.getId(), order.getMember().getName(),
-                        order.getItemName(), order.getPrice()))
+        return orders.findAll(Sort.by("id")).stream()
+                .map(o-> new OrderResponse(o.getId(), o.getMember().getName(), o.getItemName(),o.getPrice() ))
                 .toList();
     }
     // TODO: findAllWithMember()의 결과를 OrderResponse 목록으로 변환하세요.
     public List<OrderResponse> findWithFetchJoin() {
-        throw new UnsupportedOperationException("미션 2: Fetch Join 서비스를 구현하세요.");
+        return orders.findAllWithMember().stream()
+                .map(o-> new OrderResponse(o.getId(), o.getMember().getName(), o.getItemName(),o.getPrice() ))
+                .toList();
     }
 
     // TODO: ID 오름차순, 페이지 크기 20으로 엔티티를 조회하고 DTO로 변환하세요.
     public Page<OrderResponse> findPage(int page) {
-        throw new UnsupportedOperationException("미션 3: 페이징 서비스를 구현하세요.");
+
+        return orders.findPageWithMember(pageable(page)).map(this::toResponse);
+
     }
 
     // TODO: 미션 3과 같은 페이지 조건으로 DTO Projection을 호출하세요.
     public Page<OrderResponse> findPageAsDto(int page) {
-        throw new UnsupportedOperationException("미션 4: DTO Projection 서비스를 구현하세요.");
+        return orders.findPageAsDto(pageable(page));
     }
+
+    private Pageable pageable(int page) {
+        return PageRequest.of(page, 20, Sort.by("id"));
+    }
+
+    private OrderResponse toResponse(PurchaseOrder o) {
+        return new OrderResponse(o.getId(), o.getMember().getName(), o.getItemName(), o.getPrice());
+    }
+
+
 }
