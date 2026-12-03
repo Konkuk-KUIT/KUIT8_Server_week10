@@ -40,4 +40,20 @@ class OrderQueryMeasurementTest {
     }
 
     // 네 가지 방식의 비교는 OrderQueryComparisonTest에서 실행합니다.
+    @Test
+    void Fetch_Join에서_회원_조회_쿼리를_측정한다() {
+        Statistics statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
+
+        // 데이터 생성이나 이전 조회의 영향을 제외하고, DTO 변환까지 측정합니다.
+        em.flush();
+        em.clear();
+        statistics.clear();
+        List<OrderResponse> result = service.findWithFetchJoin();
+        long statementCount = statistics.getPrepareStatementCount();
+
+        System.out.printf("기본 조회: 반환 건수=%d, 준비된 SQL 문 수=%d%n", result.size(), statementCount);
+        assertThat(result).hasSize(10_000);
+        // Fetch_Join을 수행하면 하나만 나와야 함
+        assertThat(statementCount).isEqualTo(1);
+    }
 }

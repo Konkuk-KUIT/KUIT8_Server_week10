@@ -17,21 +17,22 @@ public class OrderController {
     // 기본 Lazy join 조회 호출 컨트롤러
     @GetMapping
     public List<OrderResponse> findBasic() { return service.findBasic(); }
+
     // TODO: 서비스의 Fetch Join 조회를 호출하세요.
     @GetMapping("/fetch-join")
     public List<OrderResponse> findWithFetchJoin() {
-        throw new UnsupportedOperationException("미션 2: API를 구현하세요.");
+        return service.findWithFetchJoin();
     }
 
     // TODO: 페이지 번호를 서비스에 전달하세요. 페이지 번호는 0부터 시작합니다.
     @GetMapping("/page")
     public Page<OrderResponse> findPage(@RequestParam(defaultValue = "0") int page) {
-        throw new UnsupportedOperationException("미션 3: API를 구현하세요.");
+        return service.findPage(page);
     }
 
     // TODO: 같은 페이지 번호를 DTO Projection 서비스에 전달하세요.
     @GetMapping("/projection")
     public Page<OrderResponse> findPageAsDto(@RequestParam(defaultValue = "0") int page) {
-        throw new UnsupportedOperationException("미션 4: API를 구현하세요.");
+        return service.findPageAsDto(page);
     }
 }
