@@ -3,6 +3,8 @@ package com.kuit.mission.service;
 import com.kuit.mission.dto.OrderResponse;
 import com.kuit.mission.repository.OrderRepository;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,7 +33,9 @@ public class OrderQueryService {
 
     // TODO: ID 오름차순, 페이지 크기 20으로 엔티티를 조회하고 DTO로 변환하세요.
     public Page<OrderResponse> findPage(int page) {
-        throw new UnsupportedOperationException("미션 3: 페이징 서비스를 구현하세요.");
+        return orders.findPageWithMember(PageRequest.of(page, 20, Sort.by("id")))
+                .map(order -> new OrderResponse(order.getId(), order.getMember().getName(),
+                        order.getItemName(), order.getPrice()));
     }
 
     // TODO: 미션 3과 같은 페이지 조건으로 DTO Projection을 호출하세요.
