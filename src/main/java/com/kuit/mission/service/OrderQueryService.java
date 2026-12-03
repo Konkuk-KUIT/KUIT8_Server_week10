@@ -40,6 +40,6 @@ public class OrderQueryService {
 
     // TODO: 미션 3과 같은 페이지 조건으로 DTO Projection을 호출하세요.
     public Page<OrderResponse> findPageAsDto(int page) {
-        throw new UnsupportedOperationException("미션 4: DTO Projection 서비스를 구현하세요.");
+        return orders.findPageAsDto(PageRequest.of(page, 20, Sort.by("id")));
     }
 }
