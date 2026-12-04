@@ -21,7 +21,9 @@ public interface OrderRepository extends JpaRepository<PurchaseOrder, Long> {
     Page<PurchaseOrder> findPageWithMember(Pageable pageable);
 
     // TODO: 응답에 필요한 필드로 OrderResponse를 직접 생성하는 쿼리를 작성하세요.
-    default Page<OrderResponse> findPageAsDto(Pageable pageable) {
-        throw new UnsupportedOperationException("미션 4: DTO Projection을 구현하세요.");
-    }
+    @Query(value = """
+            select new com.kuit.mission.dto.OrderResponse(o.id, m.name, o.itemName, o.price)
+            from PurchaseOrder o join o.member m
+            """, countQuery = "select count(o) from PurchaseOrder o")
+    Page<OrderResponse> findPageAsDto(Pageable pageable);
 }

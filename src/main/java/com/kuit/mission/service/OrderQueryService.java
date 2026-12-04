@@ -37,12 +37,15 @@ public class OrderQueryService {
 
     // TODO: ID 오름차순, 페이지 크기 20으로 엔티티를 조회하고 DTO로 변환하세요.
     public Page<OrderResponse> findPage(int page) {
-        PageRequest pageRequest = PageRequest.of(page, 20, Sort.by("id").ascending());
-        return orders.findPageWithMember(pageRequest).map(OrderQueryService::toResponse);
+        return orders.findPageWithMember(orderPage(page)).map(OrderQueryService::toResponse);
     }
 
     // TODO: 미션 3과 같은 페이지 조건으로 DTO Projection을 호출하세요.
     public Page<OrderResponse> findPageAsDto(int page) {
-        throw new UnsupportedOperationException("미션 4: DTO Projection 서비스를 구현하세요.");
+        return orders.findPageAsDto(orderPage(page));
+    }
+
+    private static PageRequest orderPage(int page) {
+        return PageRequest.of(page, 20, Sort.by("id").ascending());
     }
 }
