@@ -26,7 +26,7 @@ public class OrderController {
     // TODO: 페이지 번호를 서비스에 전달하세요. 페이지 번호는 0부터 시작합니다.
     @GetMapping("/page")
     public Page<OrderResponse> findPage(@RequestParam(defaultValue = "0") int page) {
-        throw new UnsupportedOperationException("미션 3: API를 구현하세요.");
+        return service.findPage(page);
     }
 
     // TODO: 같은 페이지 번호를 DTO Projection 서비스에 전달하세요.

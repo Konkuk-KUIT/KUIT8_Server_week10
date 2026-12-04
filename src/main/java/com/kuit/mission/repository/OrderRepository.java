@@ -16,9 +16,9 @@ public interface OrderRepository extends JpaRepository<PurchaseOrder, Long> {
     List<PurchaseOrder> findAllWithMember();
 
     // TODO: 회원을 함께 조회하는 페이지 쿼리와 전체 건수 쿼리를 작성하세요.
-    default Page<PurchaseOrder> findPageWithMember(Pageable pageable) {
-        throw new UnsupportedOperationException("미션 3: 페이지 조회를 구현하세요.");
-    }
+    @Query(value = "select o from PurchaseOrder o join fetch o.member",
+            countQuery = "select count(o) from PurchaseOrder o")
+    Page<PurchaseOrder> findPageWithMember(Pageable pageable);
 
     // TODO: 응답에 필요한 필드로 OrderResponse를 직접 생성하는 쿼리를 작성하세요.
     default Page<OrderResponse> findPageAsDto(Pageable pageable) {
