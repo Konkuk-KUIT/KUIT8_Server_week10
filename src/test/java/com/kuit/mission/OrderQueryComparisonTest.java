@@ -62,6 +62,22 @@ class OrderQueryComparisonTest {
                 .doesNotContainAnyElementsOf(page.result().getContent().stream().map(OrderResponse::orderId).toList());
     }
 
+    @Test
+    void fetchJoinMatchesBasicQuery() {
+        Statistics statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
+
+        Measurement<List<OrderResponse>> basic = measure(statistics, service::findBasic);
+        Measurement<List<OrderResponse>> joined = measure(statistics, service::findWithFetchJoin);
+
+        assertThat(basic.result()).hasSize(10_000).containsExactlyElementsOf(joined.result());
+        assertThat(basic.result()).extracting(OrderResponse::orderId).isSorted();
+        assertThat(basic.statements()).isEqualTo(1_001);
+        assertThat(joined.statements()).isEqualTo(1);
+
+        print("기본 조회", basic.result().size(), basic);
+        print("Fetch Join", joined.result().size(), joined);
+    }
+
     private <T> Measurement<T> measure(Statistics statistics, Supplier<T> query) {
         reset(statistics);
         T result = query.get();

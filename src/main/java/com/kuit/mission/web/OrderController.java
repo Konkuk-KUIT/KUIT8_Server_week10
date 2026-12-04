@@ -20,7 +20,7 @@ public class OrderController {
     // TODO: 서비스의 Fetch Join 조회를 호출하세요.
     @GetMapping("/fetch-join")
     public List<OrderResponse> findWithFetchJoin() {
-        throw new UnsupportedOperationException("미션 2: API를 구현하세요.");
+        return service.findWithFetchJoin();
     }
 
     // TODO: 페이지 번호를 서비스에 전달하세요. 페이지 번호는 0부터 시작합니다.
