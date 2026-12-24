@@ -17,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @Transactional
-class OrderQueryMeasurementTest {
+class   OrderQueryMeasurementTest {
     @Autowired private OrderQueryService service;
     @Autowired private EntityManager em;
     @Autowired private EntityManagerFactory entityManagerFactory;
