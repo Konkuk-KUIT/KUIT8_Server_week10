@@ -28,9 +28,8 @@ public class OrderController {
         return service.findPage(page);
     }
 
-    // TODO: 같은 페이지 번호를 DTO Projection 서비스에 전달하세요.
     @GetMapping("/projection")
     public Page<OrderResponse> findPageAsDto(@RequestParam(defaultValue = "0") int page) {
-        throw new UnsupportedOperationException("미션 4: API를 구현하세요.");
+        return service.findPageAsDto(page);
     }
 }
