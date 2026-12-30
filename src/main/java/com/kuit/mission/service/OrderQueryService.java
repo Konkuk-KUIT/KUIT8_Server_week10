@@ -22,7 +22,10 @@ public class OrderQueryService {
     }
     // TODO: findAllWithMember()의 결과를 OrderResponse 목록으로 변환하세요.
     public List<OrderResponse> findWithFetchJoin() {
-        throw new UnsupportedOperationException("미션 2: Fetch Join 서비스를 구현하세요.");
+        return orders.findAllWithMember().stream()
+                .map(order -> new OrderResponse(order.getId(), order.getMember().getName(),
+                        order.getItemName(), order.getPrice()))
+                .toList();
     }
 
     // TODO: ID 오름차순, 페이지 크기 20으로 엔티티를 조회하고 DTO로 변환하세요.
