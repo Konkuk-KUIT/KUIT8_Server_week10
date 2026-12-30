@@ -1,8 +1,11 @@
 package com.kuit.mission.service;
 
+import com.kuit.mission.domain.PurchaseOrder;
 import com.kuit.mission.dto.OrderResponse;
 import com.kuit.mission.repository.OrderRepository;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -20,18 +23,29 @@ public class OrderQueryService {
                         order.getItemName(), order.getPrice()))
                 .toList();
     }
-    // TODO: findAllWithMember()의 결과를 OrderResponse 목록으로 변환하세요.
+
     public List<OrderResponse> findWithFetchJoin() {
-        throw new UnsupportedOperationException("미션 2: Fetch Join 서비스를 구현하세요.");
+        return orders.findAllWithMember().stream()
+                .map(order -> new OrderResponse(order.getId(), order.getMember().getName(),
+                        order.getItemName(), order.getPrice()))
+                .toList();
     }
 
-    // TODO: ID 오름차순, 페이지 크기 20으로 엔티티를 조회하고 DTO로 변환하세요.
+
     public Page<OrderResponse> findPage(int page) {
-        throw new UnsupportedOperationException("미션 3: 페이징 서비스를 구현하세요.");
+        PageRequest pageRequest = PageRequest.of(page, 20, Sort.by("id").ascending());
+        Page<PurchaseOrder> ordersPage = orders.findPageWithMember(pageRequest);
+
+        return ordersPage.map(order -> new OrderResponse(
+                order.getId(),
+                order.getMember().getName(),
+                order.getItemName(),
+                order.getPrice()
+        ));
     }
 
-    // TODO: 미션 3과 같은 페이지 조건으로 DTO Projection을 호출하세요.
     public Page<OrderResponse> findPageAsDto(int page) {
-        throw new UnsupportedOperationException("미션 4: DTO Projection 서비스를 구현하세요.");
+        PageRequest pageRequest = PageRequest.of(page, 20, Sort.by("id").ascending());
+        return orders.findPageAsDto(pageRequest);
     }
 }
